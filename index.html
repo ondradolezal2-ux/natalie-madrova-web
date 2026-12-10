@@ -25,20 +25,64 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "name": "Natálie Mádrová",
-  "image": "https://madrovafinreal.cz/assets/img/og-image.jpg",
-  "url": "https://madrovafinreal.cz/",
-  "telephone": "+420604306514",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Turkova 85",
-    "addressLocality": "Týniště nad Orlicí",
-    "postalCode": "517 21",
-    "addressCountry": "CZ"
-  },
-  "areaServed": ["Rychnovsko", "Hradecko", "Španělsko", "Portugalsko", "Chorvatsko", "Rakousko", "Černá Hora", "Dubaj", "Abú Dhabí", "Miami", "Anglie"],
-  "sameAs": ["https://www.facebook.com/people/Nat%C3%A1lie-M%C3%A1drov%C3%A1/61553051444394/"]
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "@id": "https://madrovafinreal.cz/#firma",
+      "name": "Natálie Mádrová",
+      "description": "Realitní a finanční poradkyně pro Rychnovsko a Hradecko.",
+      "image": "https://madrovafinreal.cz/assets/img/og-image.jpg",
+      "url": "https://madrovafinreal.cz/",
+      "telephone": "+420604306514",
+      "email": "natalie.madrova@bcas.cz",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Turkova 85",
+        "addressLocality": "Týniště nad Orlicí",
+        "postalCode": "517 21",
+        "addressCountry": "CZ"
+      },
+      "areaServed": [
+        "Rychnovsko",
+        "Hradecko",
+        "Španělsko",
+        "Portugalsko",
+        "Chorvatsko",
+        "Rakousko",
+        "Černá Hora",
+        "Dubaj",
+        "Abú Dhabí",
+        "Miami",
+        "Anglie"
+      ],
+      "founder": {
+        "@id": "https://madrovafinreal.cz/#natalie"
+      },
+      "sameAs": [
+        "https://www.facebook.com/people/Nat%C3%A1lie-M%C3%A1drov%C3%A1/61553051444394/",
+        "https://www.instagram.com/mnrealityfinance/",
+        "https://linktr.ee/madrovanatalie"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://madrovafinreal.cz/#natalie",
+      "name": "Natálie Mádrová",
+      "jobTitle": "Realitní a finanční poradkyně",
+      "image": "https://madrovafinreal.cz/assets/img/portraits/natalie-05-mercedes.jpg",
+      "url": "https://madrovafinreal.cz/",
+      "telephone": "+420604306514",
+      "email": "natalie.madrova@bcas.cz",
+      "worksFor": {
+        "@id": "https://madrovafinreal.cz/#firma"
+      },
+      "sameAs": [
+        "https://www.facebook.com/people/Nat%C3%A1lie-M%C3%A1drov%C3%A1/61553051444394/",
+        "https://www.instagram.com/mnrealityfinance/",
+        "https://linktr.ee/madrovanatalie"
+      ]
+    }
+  ]
 }
 </script>
 <script>

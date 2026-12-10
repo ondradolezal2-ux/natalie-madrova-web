@@ -1,6 +1,7 @@
 # Skládá web z obsahu stránek v _src/stranky a společné hlavičky, menu, patičky, cookie lišty a lišty Zavolat / WhatsApp.
 # Spuštění: python3 _src/build.py  → přepíše hotové stránky v kořeni webu (index.html, nemovitosti/…, sluzby/…).
 # Složky s podtržítkem GitHub Pages nezveřejňuje, takže _src na webu nebude.
+import json
 import pathlib
 import re
 
@@ -14,41 +15,68 @@ V = "54"  # zvýšit při změně CSS/JS, ať prohlížeče nenačítají starou
 SYNC_START = "<!-- SYNC:REALIZOVANE START -->"
 SYNC_END = "<!-- SYNC:REALIZOVANE END -->"
 
-LD_AGENT = """<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "name": "Natálie Mádrová",
-  "image": "%sassets/img/og-image.jpg",
-  "url": "%s",
-  "telephone": "+420604306514",
-  "address": {
+# Strukturovaná data: Natka jako realitní kancelář (#firma) a jako osoba (#natalie).
+# sameAs jsou jen profily, které Natka sama propojuje: Facebook z patičky webu, pracovní Instagram a Linktree.
+SAME_AS = [
+    "https://www.facebook.com/people/Nat%C3%A1lie-M%C3%A1drov%C3%A1/61553051444394/",
+    "https://www.instagram.com/mnrealityfinance/",
+    "https://linktr.ee/madrovanatalie",
+]
+ADDRESS = {
     "@type": "PostalAddress",
     "streetAddress": "Turkova 85",
     "addressLocality": "Týniště nad Orlicí",
     "postalCode": "517 21",
-    "addressCountry": "CZ"
-  },
-  "areaServed": ["Rychnovsko", "Hradecko", "Španělsko", "Portugalsko", "Chorvatsko", "Rakousko", "Černá Hora", "Dubaj", "Abú Dhabí", "Miami", "Anglie"],
-  "sameAs": ["https://www.facebook.com/people/Nat%%C3%%A1lie-M%%C3%%A1drov%%C3%%A1/61553051444394/"]
+    "addressCountry": "CZ",
 }
-</script>""" % (BASE, BASE)
 
-LD_BUSINESS = """<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Natálie Mádrová",
-  "telephone": "+420604306514",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Turkova 85",
-    "addressLocality": "Týniště nad Orlicí",
-    "postalCode": "517 21",
-    "addressCountry": "CZ"
-  }
-}
-</script>"""
+
+def ld(data):
+    return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + "\n</script>"
+
+
+LD_AGENT = ld({
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "RealEstateAgent",
+            "@id": BASE + "#firma",
+            "name": "Natálie Mádrová",
+            "description": "Realitní a finanční poradkyně pro Rychnovsko a Hradecko.",
+            "image": BASE + "assets/img/og-image.jpg",
+            "url": BASE,
+            "telephone": "+420604306514",
+            "email": "natalie.madrova@bcas.cz",
+            "address": ADDRESS,
+            "areaServed": ["Rychnovsko", "Hradecko", "Španělsko", "Portugalsko", "Chorvatsko", "Rakousko", "Černá Hora", "Dubaj", "Abú Dhabí", "Miami", "Anglie"],
+            "founder": {"@id": BASE + "#natalie"},
+            "sameAs": SAME_AS,
+        },
+        {
+            "@type": "Person",
+            "@id": BASE + "#natalie",
+            "name": "Natálie Mádrová",
+            "jobTitle": "Realitní a finanční poradkyně",
+            "image": BASE + "assets/img/portraits/natalie-05-mercedes.jpg",
+            "url": BASE,
+            "telephone": "+420604306514",
+            "email": "natalie.madrova@bcas.cz",
+            "worksFor": {"@id": BASE + "#firma"},
+            "sameAs": SAME_AS,
+        },
+    ],
+})
+
+# Kontakt: stejná kancelář jako na úvodu (stejné @id), Google oba záznamy spojí.
+LD_BUSINESS = ld({
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "@id": BASE + "#firma",
+    "name": "Natálie Mádrová",
+    "url": BASE,
+    "telephone": "+420604306514",
+    "address": ADDRESS,
+})
 
 # sec = položka hlavního menu, která se zvýrazní; js = skripty stránky (main.js je všude)
 # prio = priorita v sitemap.xml; stránky s robots="noindex" v sitemap nejsou a prio nemají
